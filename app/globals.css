@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --void:  #0B0B0B;
+  --bone:  #EEE9DF;
+  --acid:  #9CFF4A;
+  --grey:  #6E6E6E;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-circ: cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--void);
+    color: var(--bone);
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+  }
+
+  body { @apply bg-void text-bone min-h-dvh overflow-x-hidden; }
+
+  /* Hide default cursor sitewide — custom cursor handles it */
+  a, button, [role="button"] { cursor: none; }
+
+  ::selection { background: #9CFF4A33; color: var(--bone); }
+
+  ::-webkit-scrollbar { width: 2px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: #9CFF4A44; }
+
+  h1, h2, h3 {
+    font-family: 'Syne', system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  .btn-acid {
+    @apply inline-flex items-center gap-3 px-7 py-3.5 bg-acid text-void text-label uppercase tracking-widest font-mono font-medium transition-all duration-300;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-acid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--void);
+    transform: translateX(-101%);
+    transition: transform 0.4s var(--ease-expo);
+  }
+  .btn-acid:hover::after { transform: translateX(0); }
+  .btn-acid:hover { color: var(--acid); }
+  .btn-acid span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 px-7 py-3.5 text-bone text-label uppercase tracking-widest font-mono transition-all duration-300;
+    border: 1px solid rgba(238,233,223,0.20);
+  }
+  .btn-ghost:hover { @apply border-acid text-acid; }
+
+  /* ── Labels ───────────────────────────────────────────────────────────── */
+  .studio-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .acid-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acid);
+  }
+
+  /* ── Rule ─────────────────────────────────────────────────────────────── */
+  .rule { width: 100%; height: 1px; background: rgba(238,233,223,0.10); }
+  .rule-acid { @apply w-8 h-px bg-acid; }
+
+  /* ── Scramble text wrapper ────────────────────────────────────────────── */
+  .scramble-target { display: inline-block; }
+
+  /* ── Drop cap ──────────────────────────────────────────────────────────── */
+  .drop-cap::first-letter {
+    font-family: 'Syne', sans-serif;
+    font-size: 4.5em;
+    font-weight: 700;
+    line-height: 0.8;
+    float: left;
+    margin-right: 0.08em;
+    color: var(--acid);
+  }
+
+  /* ── Work list ────────────────────────────────────────────────────────── */
+  .work-row {
+    @apply flex items-center justify-between py-6 transition-all duration-500;
+    position: relative;
+    border-bottom: 1px solid rgba(238,233,223,0.08);
+  }
+  .work-row::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: var(--acid);
+    transition: width 0.5s var(--ease-expo);
+  }
+  .work-row:hover::before { width: 2px; }
+  .work-row:hover .work-title { @apply text-bone; transform: translateX(12px); }
+  .work-row:hover .work-meta { @apply text-grey-2; }
+
+  .work-title {
+    font-family: 'Syne', sans-serif;
+    @apply text-display-md transition-all duration-500;
+    color: rgba(238,233,223,0.70);
+    will-change: transform;
+  }
+
+  /* ── Magnetic zone ─────────────────────────────────────────────────────── */
+  .magnetic { display: inline-block; }
+
+  /* ── Command palette ───────────────────────────────────────────────────── */
+  .cmd-overlay {
+    @apply fixed inset-0 z-[300] flex items-start justify-center pt-32 px-6;
+    background: rgba(11,11,11,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .cmd-box {
+    @apply w-full max-w-xl bg-void-2;
+    border: 1px solid rgba(238,233,223,0.15);
+  }
+  .cmd-input {
+    @apply w-full bg-transparent px-5 py-4 text-bone font-mono text-body-md outline-none;
+    border-bottom: 1px solid rgba(238,233,223,0.10);
+    caret-color: var(--acid);
+  }
+  .cmd-item {
+    @apply flex items-center justify-between px-5 py-3.5 text-body-sm transition-colors duration-200 cursor-none;
+  }
+  .cmd-item:hover, .cmd-item.active { background: var(--void-3); }
+  .cmd-item:hover .cmd-item-label { color: var(--acid); }
+
+  /* ── Custom cursor ─────────────────────────────────────────────────────── */
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: var(--acid);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(156,255,74,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.35s var(--ease-expo), height 0.35s var(--ease-expo), border-color 0.2s;
+  }
+  .cursor-ring.hover-link { width: 56px; height: 56px; border-color: var(--acid); }
+  .cursor-ring.hover-cta  { width: 80px; height: 80px; border-color: var(--acid); background: rgba(156,255,74,0.06); }
+  .cursor-ring.hover-work { width: 120px; height: 120px; border-color: rgba(156,255,74,0.3); }
+
+  /* ── Page transition ───────────────────────────────────────────────────── */
+  .page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--acid);
+    transform-origin: bottom;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { cursor: auto; }
+    a, button { cursor: pointer; }
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Syne', system-ui, sans-serif; }
+  .font-mono    { font-family: 'JetBrains Mono', monospace; }
+  .text-balance { text-wrap: balance; }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px var(--bone);
+    color: transparent;
+  }
+  .text-stroke-acid {
+    -webkit-text-stroke: 1px var(--acid);
+    color: transparent;
+  }
+
+  /* Horizontal marquee */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+}
